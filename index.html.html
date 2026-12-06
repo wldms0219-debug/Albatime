@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="알바기록" />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEPklEQVR42u3du5HUQBRG4V0VPniQAA7YZEAOeKRALLiYeORAGGCRACYZgEvV7s5o9Oi+j++YLEb31dF/Wxqpdf/85Zs74DEWJQA5QA6QA+QAOUAOkAPkADlADoAcIAfIAXKAHCAHyAFygBwgB0AOkAPkADlADpAD5AA5QA6QA3jWdub3Xz+s/89/P37rWKImm7fcpAJdWshxuBOtLKkpxwAnOlhSSo4pThS2pIgcQbQopkh6OQJqUUaRxHIE16KAIinlSKRFakUWZhh5heSYdSOr7Q20NHLsP0IHHpJQg+kux56DcephCDuwFnJsrv7g0mcZZx05tlV8YrnTDTirHBsKHaTKeUeeQ45b6xuwuBWmEFCOSo/hpJ7LopqnctMIo90lW5jBjwRtZX1dsv6OlW2Ci8IFjJAg+bFUra/xF5Fj5YlS4/G7Wb/2pVxzTDfjz++fT/3pxau3nc+HRWbIj8RrjqovhsSf10w51pwWtV8sWzO7ieGxMIMfRS5lUV8OsZEiPJa89bI4LSjH1ZOg52YYV2c9PjysORBGDrGRKDwkB2LIITZyhYfkQAY5xEa0OoyTI+/b8dEYVsnF6SI8rDkQVQ49JWM9QySHnhKzJtoKpsqhpySt6vzk0FPCVkZbATlADpADJeRwqZK3tpOTw6VK5Pp0bysX3qK++ldtpa8Z/LAgBTl2RELb8JAcIAfIcRKvv38iBy750U2RvnKs3wzu3Y8vPRWRHLoMObaGx/+x0a3LdE+Oy348ZUYTRXLsQ3q2Hw8VefQfx3eZufUZsYPx5RkG/2H2pgP/6/3nSqWzIL1+vNcf8mIthhwHR0KlVQg5zoqQAoqQQ5cJLEfGh0zHRMj0yoyQo+SDousj5PBLmGFV1VbGdRltpUtnWZkNm9WJUJNBcpR/BeHRCDkvVMbUU1uZs1DVVhp1locRskeUdt+VbfVy26kRMqySgdqKt2qj1cGaAzHkCPi9mXSxMbI7Sw6EkUN4ZIkNyYFgcgiPFLERNzm6+RFzvnPkCP4N94BmTLmFaM2BeHIIj+CxMTk5+BHZjBxtpaof8eeVYx/Sen6snFH3fUgb+pHCjLtcn/Gq4UcWM/Jdymb3I9f4831XNq8f60ce5Km5EVswnHRiJXruMOm8YrWVm+qSJULyGh9uzVHMj9RZGKutbD7qAVtMhSnElGNbKkRZx6UdeRo5NneNiYVON+DEcuxZVQyueJZxlpJj/8Lz1OqHHVgjOQ65MDnwYIQaDDlOuXCd9ZtOltt3meQ46VCNJNfb5Iv6Gnmd5MgYIUmFTixHCkVS70qSXo6wihTYrKaIHKEUKbOHUSk55lpSb1+rmnKMtKTwXmfF5TjPkg7733WRY6curbZCJAeu4y17kAPkADlADpAD5AA5QA6QA+QAyAFygBwgB8gBcoAcIAfIAXIA5AA5QA6QA+QAOUAOkAPkQB/+AcnT5iTBb/aPAAAAAElFTkSuQmCC" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEPklEQVR42u3du5HUQBRG4V0VPniQAA7YZEAOeKRALLiYeORAGGCRACYZgEvV7s5o9Oi+j++YLEb31dF/Wxqpdf/85Zs74DEWJQA5QA6QA+QAOUAOkAPkADlADoAcIAfIAXKAHCAHyAFygBwgB0AOkAPkADlADpAD5AA5QA6QA3jWdub3Xz+s/89/P37rWKImm7fcpAJdWshxuBOtLKkpxwAnOlhSSo4pThS2pIgcQbQopkh6OQJqUUaRxHIE16KAIinlSKRFakUWZhh5heSYdSOr7Q20NHLsP0IHHpJQg+kux56DcephCDuwFnJsrv7g0mcZZx05tlV8YrnTDTirHBsKHaTKeUeeQ45b6xuwuBWmEFCOSo/hpJ7LopqnctMIo90lW5jBjwRtZX1dsv6OlW2Ci8IFjJAg+bFUra/xF5Fj5YlS4/G7Wb/2pVxzTDfjz++fT/3pxau3nc+HRWbIj8RrjqovhsSf10w51pwWtV8sWzO7ieGxMIMfRS5lUV8OsZEiPJa89bI4LSjH1ZOg52YYV2c9PjysORBGDrGRKDwkB2LIITZyhYfkQAY5xEa0OoyTI+/b8dEYVsnF6SI8rDkQVQ49JWM9QySHnhKzJtoKpsqhpySt6vzk0FPCVkZbATlADpADJeRwqZK3tpOTw6VK5Pp0bysX3qK++ldtpa8Z/LAgBTl2RELb8JAcIAfIcRKvv38iBy750U2RvnKs3wzu3Y8vPRWRHLoMObaGx/+x0a3LdE+Oy348ZUYTRXLsQ3q2Hw8VefQfx3eZufUZsYPx5RkG/2H2pgP/6/3nSqWzIL1+vNcf8mIthhwHR0KlVQg5zoqQAoqQQ5cJLEfGh0zHRMj0yoyQo+SDousj5PBLmGFV1VbGdRltpUtnWZkNm9WJUJNBcpR/BeHRCDkvVMbUU1uZs1DVVhp1locRskeUdt+VbfVy26kRMqySgdqKt2qj1cGaAzHkCPi9mXSxMbI7Sw6EkUN4ZIkNyYFgcgiPFLERNzm6+RFzvnPkCP4N94BmTLmFaM2BeHIIj+CxMTk5+BHZjBxtpaof8eeVYx/Sen6snFH3fUgb+pHCjLtcn/Gq4UcWM/Jdymb3I9f4831XNq8f60ce5Km5EVswnHRiJXruMOm8YrWVm+qSJULyGh9uzVHMj9RZGKutbD7qAVtMhSnElGNbKkRZx6UdeRo5NneNiYVON+DEcuxZVQyueJZxlpJj/8Lz1OqHHVgjOQ65MDnwYIQaDDlOuXCd9ZtOltt3meQ46VCNJNfb5Iv6Gnmd5MgYIUmFTixHCkVS70qSXo6wihTYrKaIHKEUKbOHUSk55lpSb1+rmnKMtKTwXmfF5TjPkg7733WRY6curbZCJAeu4y17kAPkADlADpAD5AA5QA6QA+QAyAFygBwgB8gBcoAcIAfIAXIA5AA5QA6QA+QAOUAOkAPkQB/+AcnT5iTBb/aPAAAAAElFTkSuQmCC" />
+  <title>알바 출퇴근 기록부</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.06); opacity: 0; }
+      100% { transform: scale(1.06); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-100 selection:text-emerald-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">알바 출퇴근 기록부</h1>
+        </div>
+        <p class="text-sm text-slate-500 mt-1">버튼 하나로 매일의 출퇴근 시간과 누적 근무시간을 간편하게 기록하세요.</p>
+      </div>
+      <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm self-start sm:self-auto">
+        <div class="text-right">
+          <div id="live-date" class="text-xs font-medium text-slate-500"></div>
+          <div id="live-clock" class="text-lg font-bold text-slate-900 tabular-nums leading-tight">00:00:00</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Punch Card + Wage Setting -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Single Toggle Button Card -->
+      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="space-y-2 text-center sm:text-left w-full sm:w-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" id="status-badge">
+            <span class="w-2 h-2 rounded-full" id="status-dot"></span>
+            <span id="status-text">출근 전</span>
+          </div>
+          <div id="active-session-info" class="space-y-0.5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums" id="live-elapsed">00:00:00</div>
+            <p class="text-xs sm:text-sm text-slate-500" id="active-subtext">오늘 첫 출근을 시작하려면 버튼을 눌러주세요.</p>
+          </div>
+        </div>
+
+        <div class="relative w-full sm:w-auto flex justify-center">
+          <div id="btn-pulse" class="hidden absolute inset-0 rounded-2xl bg-rose-400 pulse-ring pointer-events-none"></div>
+          <button
+            id="punch-btn"
+            type="button"
+            class="relative w-full sm:w-48 h-14 sm:h-16 rounded-2xl font-bold text-base sm:text-lg text-white shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 focus:outline-none focus:ring-4"
+          >
+            <i id="punch-icon" data-lucide="log-in" class="w-5 h-5"></i>
+            <span id="punch-label">출근하기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hourly Wage Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <label for="wage-input" class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="coins" class="w-4 h-4 text-amber-500"></i>
+            시급 설정
+          </label>
+          <span class="text-xs text-slate-400">자동 저장</span>
+        </div>
+        <div class="relative">
+          <input
+            id="wage-input"
+            type="number"
+            min="0"
+            step="10"
+            placeholder="10030"
+            class="w-full pr-9 pl-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-right font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition"
+          />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">원</span>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+          <span>예상 누적 급여</span>
+          <span id="summary-pay" class="text-sm font-bold text-emerald-600 tabular-nums">0원</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i>
+          오늘 근무시간
+        </div>
+        <div id="summary-today" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">0시간 0분</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-500"></i>
+          총 누적 근무시간
+        </div>
+        <div id="summary-total" class="text-lg sm:text-2xl font-extrabold text-indigo-600 mt-1.5 tabular-nums">0시간 0분</div>
+      </div>
+      <div class="col-span-2 sm:col-span-1 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-emerald-500"></i>
+          총 근무일수
+        </div>
+        <div id="summary-days" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">0일</div>
+      </div>
+    </section>
+
+    <!-- Records Table Section -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <!-- Toolbar -->
+      <div class="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h2 class="text-base font-bold text-slate-900">날짜별 근무 기록</h2>
+          <select
+            id="month-filter"
+            class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900"
+          >
+            <option value="all">전체 기간</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="add-manual-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition"
+          >
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            수동 추가
+          </button>
+          <button
+            id="export-csv-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            CSV 저장
+          </button>
+          <button
+            id="sample-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            샘플
+          </button>
+          <button
+            id="clear-all-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition"
+          >
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3.5 px-4 sm:px-6 whitespace-nowrap">날짜</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">출근</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">퇴근</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-right">당일근무시간</th>
+              <th class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right">누적근무시간</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-center">관리</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody" class="divide-y divide-slate-100 text-sm">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Manual Add / Edit Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-5 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">근무 기록 추가</h3>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="record-form" class="space-y-4">
+        <input type="hidden" id="form-edit-date" />
+        <div>
+          <label for="form-date" class="block text-xs font-semibold text-slate-600 mb-1.5">날짜</label>
+          <input id="form-date" type="date" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="form-in" class="block text-xs font-semibold text-slate-600 mb-1.5">출근 시간</label>
+            <input id="form-in" type="time" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white" />
+          </div>
+          <div>
+            <label for="form-out" class="block text-xs font-semibold text-slate-600 mb-1.5">퇴근 시간</label>
+            <input id="form-out" type="time" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white" />
+          </div>
+        </div>
+        <p id="form-error" class="hidden text-xs font-medium text-rose-600"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="modal-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 space-y-4 border border-slate-200">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900">확인</h3>
+      <p id="confirm-message" class="text-sm text-slate-600"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">취소</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-opacity">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'alba_time_tracker_v1';
+      const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+      // State: { wage: number, logs: { [YYYY-MM-DD]: { sessions: Array<{ in: number, out: number | null }> } } }
+      let state = {
+        wage: 10030,
+        logs: {}
+      };
+      let selectedMonth = 'all';
+      let confirmCallback = null;
+      let toastTimer = null;
+      let clockInterval = null;
+
+      // Storage helpers
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.wage = typeof parsed.wage === 'number' && parsed.wage >= 0 ? parsed.wage : 10030;
+              state.logs = parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {};
+            }
+          }
+        } catch (e) {
+          // Ignore storage read errors in restricted environments
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage write errors
+        }
+      }
+
+      // Date & Time formatting helpers
+      function getDateKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDateDisplay(dateKey) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const dayName = WEEKDAYS[dt.getDay()];
+        return `${dateKey} (${dayName})`;
+      }
+
+      function formatTimeHHMM(ms) {
+        const dt = new Date(ms);
+        const hh = String(dt.getHours()).padStart(2, '0');
+        const mm = String(dt.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function formatHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      function formatDurationKR(ms) {
+        const totalMin = Math.max(0, Math.floor(ms / 60000));
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return `${h}시간 ${m}분`;
+      }
+
+      function formatHoursDecimal(ms) {
+        return (Math.max(0, ms) / 3600000).toFixed(2) + 'h';
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2600);
+      }
+
+      // Active session lookup (check all dates in case worked past midnight, prefer latest open)
+      function getActiveSession() {
+        const dates = Object.keys(state.logs).sort().reverse();
+        for (const dateKey of dates) {
+          const day = state.logs[dateKey];
+          if (day && Array.isArray(day.sessions)) {
+            for (let i = day.sessions.length - 1; i >= 0; i--) {
+              if (day.sessions[i].out === null) {
+                return { dateKey, sessionIndex: i, session: day.sessions[i] };
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      function getDayDurationMs(dateKey, nowMs) {
+        const day = state.logs[dateKey];
+        if (!day || !Array.isArray(day.sessions)) return 0;
+        return day.sessions.reduce((sum, s) => {
+          const end = s.out !== null ? s.out : nowMs;
+          return sum + Math.max(0, end - s.in);
+        }, 0);
+      }
+
+      // Actions
+      function handlePunch() {
+        const now = Date.now();
+        const active = getActiveSession();
+
+        if (active) {
+          // Clock Out
+          active.session.out = now;
+          saveState();
+          showToast(`퇴근 기록 완료 (${formatTimeHHMM(now)})`);
+        } else {
+          // Clock In
+          const todayKey = getDateKey(new Date(now));
+          if (!state.logs[todayKey]) {
+            state.logs[todayKey] = { sessions: [] };
+          }
+          state.logs[todayKey].sessions.push({ in: now, out: null });
+          saveState();
+          showToast(`출근 기록 완료 (${formatTimeHHMM(now)})`);
+        }
+        renderAll();
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      function openEditModal(dateKey = null) {
+        const modal = document.getElementById('edit-modal');
+        const title = document.getElementById('modal-title');
+        const editDateInput = document.getElementById('form-edit-date');
+        const dateInput = document.getElementById('form-date');
+        const inInput = document.getElementById('form-in');
+        const outInput = document.getElementById('form-out');
+        const errorEl = document.getElementById('form-error');
+
+        errorEl.classList.add('hidden');
+        errorEl.textContent = '';
+
+        if (dateKey && state.logs[dateKey] && state.logs[dateKey].sessions.length > 0) {
+          title.textContent = '근무 기록 수정';
+          editDateInput.value = dateKey;
+          dateInput.value = dateKey;
+          dateInput.disabled = true;
+          const sessions = state.logs[dateKey].sessions;
+          inInput.value = formatTimeHHMM(sessions[0].in);
+          const lastOut = sessions[sessions.length - 1].out;
+          outInput.value = lastOut ? formatTimeHHMM(lastOut) : formatTimeHHMM(Date.now());
+        } else {
+          title.textContent = '근무 기록 수동 추가';
+          editDateInput.value = '';
+          dateInput.disabled = false;
+          dateInput.value = getDateKey(new Date());
+          inInput.value = '09:00';
+          outInput.value = '14:00';
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeEditModal() {
+        document.getElementById('edit-modal').classList.add('hidden');
+      }
+
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const editDate = document.getElementById('form-edit-date').value;
+        const dateKey = editDate || document.getElementById('form-date').value;
+        const inTime = document.getElementById('form-in').value;
+        const outTime = document.getElementById('form-out').value;
+        const errorEl = document.getElementById('form-error');
+
+        if (!dateKey || !inTime || !outTime) {
+          errorEl.textContent = '날짜와 출퇴근 시간을 모두 입력해주세요.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const [inH, inM] = inTime.split(':').map(Number);
+        const [outH, outM] = outTime.split(':').map(Number);
+
+        const inMs = new Date(y, m - 1, d, inH, inM, 0).getTime();
+        let outMs = new Date(y, m - 1, d, outH, outM, 0).getTime();
+
+        if (outMs <= inMs) {
+          errorEl.textContent = '퇴근 시간은 출근 시간보다 늦어야 합니다.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        state.logs[dateKey] = {
+          sessions: [{ in: inMs, out: outMs }]
+        };
+        saveState();
+        closeEditModal();
+        showToast(`${dateKey} 기록이 저장되었습니다.`);
+        renderAll();
+      }
+
+      function deleteDay(dateKey) {
+        openConfirm(
+          '기록 삭제',
+          `${formatDateDisplay(dateKey)}의 근무 기록을 삭제할까요?`,
+          () => {
+            delete state.logs[dateKey];
+            saveState();
+            showToast('기록이 삭제되었습니다.');
+            renderAll();
+          }
+        );
+      }
+
+      function loadSampleData() {
+        const now = new Date();
+        const mkTime = (daysAgo, h, m) => {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, h, m, 0);
+          return dt.getTime();
+        };
+        const samples = [
+          { daysAgo: 4, inH: 10, inM: 0, outH: 14, outM: 30 },
+          { daysAgo: 3, inH: 9, inM: 15, outH: 15, outM: 0 },
+          { daysAgo: 1, inH: 13, inM: 0, outH: 18, outM: 45 }
+        ];
+        samples.forEach(s => {
+          const inMs = mkTime(s.daysAgo, s.inH, s.inM);
+          const outMs = mkTime(s.daysAgo, s.outH, s.outM);
+          const key = getDateKey(new Date(inMs));
+          if (!state.logs[key]) {
+            state.logs[key] = { sessions: [{ in: inMs, out: outMs }] };
+          }
+        });
+        saveState();
+        showToast('최근 샘플 기록을 불러왔습니다.');
+        renderAll();
+      }
+
+      function exportCSV() {
+        const allDates = Object.keys(state.logs).sort();
+        const filteredDates = selectedMonth === 'all'
+          ? allDates
+          : allDates.filter(d => d.startsWith(selectedMonth));
+
+        if (filteredDates.length === 0) {
+          showToast('내보낼 근무 기록이 없습니다.');
+          return;
+        }
+
+        const nowMs = Date.now();
+        let cumulativeMs = 0;
+        const rows = [['날짜', '출근', '퇴근', '당일근무시간', '누적근무시간']];
+
+        filteredDates.forEach(dateKey => {
+          const sessions = state.logs[dateKey].sessions || [];
+          if (sessions.length === 0) return;
+          const inStr = sessions.map(s => formatTimeHHMM(s.in)).join(' / ');
+          const outStr = sessions.map(s => s.out !== null ? formatTimeHHMM(s.out) : '근무중').join(' / ');
+          const dayMs = getDayDurationMs(dateKey, nowMs);
+          cumulativeMs += dayMs;
+          rows.push([
+            formatDateDisplay(dateKey),
+            inStr,
+            outStr,
+            formatDurationKR(dayMs),
+            formatDurationKR(cumulativeMs)
+          ]);
+        });
+
+        const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `알바_출퇴근기록_${selectedMonth === 'all' ? '전체' : selectedMonth}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV 파일로 저장했습니다.');
+      }
+
+      // Renderers
+      function renderClockAndPunch() {
+        const now = new Date();
+        const nowMs = now.getTime();
+        document.getElementById('live-date').textContent = formatDateDisplay(getDateKey(now));
+        document.getElementById('live-clock').textContent =
+          `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+        const active = getActiveSession();
+        const badge = document.getElementById('status-badge');
+        const dot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const elapsedEl = document.getElementById('live-elapsed');
+        const subtextEl = document.getElementById('active-subtext');
+        const punchBtn = document.getElementById('punch-btn');
+        const punchLabel = document.getElementById('punch-label');
+        const punchIcon = document.getElementById('punch-icon');
+        const pulseEl = document.getElementById('btn-pulse');
+
+        if (active) {
+          badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+          statusText.textContent = '근무 중';
+          elapsedEl.textContent = formatHMS(nowMs - active.session.in);
+          subtextEl.textContent = `${formatTimeHHMM(active.session.in)} 출근 · 퇴근 버튼을 누르면 기록됩니다.`;
+
+          punchBtn.className = 'relative w-full sm:w-48 h-14 sm:h-16 rounded-2xl font-bold text-base sm:text-lg text-white bg-rose-600 hover:bg-rose-700 shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 focus:outline-none focus:ring-4 focus:ring-rose-200';
+          punchLabel.textContent = '퇴근하기';
+          punchIcon.setAttribute('data-lucide', 'log-out');
+          pulseEl.classList.remove('hidden');
+        } else {
+          badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          statusText.textContent = '출근 전';
+          const todayKey = getDateKey(now);
+          const todayMs = getDayDurationMs(todayKey, nowMs);
+          elapsedEl.textContent = formatHMS(todayMs);
+          subtextEl.textContent = todayMs > 0
+            ? `오늘 ${formatDurationKR(todayMs)} 근무 완료 · 다시 출근할 수 있습니다.`
+            : '버튼을 눌러 오늘의 출근 시간을 기록하세요.';
+
+          punchBtn.className = 'relative w-full sm:w-48 h-14 sm:h-16 rounded-2xl font-bold text-base sm:text-lg text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 focus:outline-none focus:ring-4 focus:ring-emerald-200';
+          punchLabel.textContent = '출근하기';
+          punchIcon.setAttribute('data-lucide', 'log-in');
+          pulseEl.classList.add('hidden');
+        }
+        lucide.createIcons({ icons: lucide.icons, nameAttr: 'data-lucide' });
+      }
+
+      function renderMonthFilter(allDates) {
+        const select = document.getElementById('month-filter');
+        const months = Array.from(new Set(allDates.map(d => d.slice(0, 7)))).sort().reverse();
+        const prev = selectedMonth;
+        select.innerHTML = '<option value="all">전체 기간</option>';
+        months.forEach(m => {
+          const [y, mo] = m.split('-');
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = `${y}년 ${Number(mo)}월`;
+          select.appendChild(opt);
+        });
+        if (prev !== 'all' && months.includes(prev)) {
+          select.value = prev;
+        } else {
+          selectedMonth = 'all';
+          select.value = 'all';
+        }
+      }
+
+      function renderTableAndSummaries() {
+        const nowMs = Date.now();
+        const todayKey = getDateKey(new Date(nowMs));
+        const allDatesAsc = Object.keys(state.logs)
+          .filter(k => state.logs[k] && state.logs[k].sessions && state.logs[k].sessions.length > 0)
+          .sort();
+
+        renderMonthFilter(allDatesAsc);
+
+        const filteredDatesAsc = selectedMonth === 'all'
+          ? allDatesAsc
+          : allDatesAsc.filter(d => d.startsWith(selectedMonth));
+
+        // Compute running cumulative hours chronologically (oldest -> newest)
+        let runningCumulativeMs = 0;
+        const computedRows = filteredDatesAsc.map(dateKey => {
+          const sessions = state.logs[dateKey].sessions;
+          const dayMs = getDayDurationMs(dateKey, nowMs);
+          runningCumulativeMs += dayMs;
+          return {
+            dateKey,
+            sessions,
+            dayMs,
+            cumulativeMs: runningCumulativeMs
+          };
+        });
+
+        // Summary cards
+        const todayMs = getDayDurationMs(todayKey, nowMs);
+        document.getElementById('summary-today').textContent = formatDurationKR(todayMs);
+        document.getElementById('summary-total').textContent = formatDurationKR(runningCumulativeMs);
+        document.getElementById('summary-days').textContent = `${computedRows.length}일`;
+
+        const pay = Math.round((runningCumulativeMs / 3600000) * (state.wage || 0));
+        document.getElementById('summary-pay').textContent = `${pay.toLocaleString('ko-KR')}원`;
+
+        // Table body (display newest first for convenience, while cumulative reflects chronological sum up to that date)
+        const tbody = document.getElementById('records-tbody');
+        if (computedRows.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-12 px-4 text-center">
+                <div class="flex flex-col items-center justify-center gap-2 text-slate-400">
+                  <i data-lucide="calendar-x" class="w-8 h-8 text-slate-300"></i>
+                  <p class="text-sm font-medium text-slate-500">아직 기록된 출퇴근 내역이 없습니다.</p>
+                  <p class="text-xs text-slate-400">상단의 <strong class="text-emerald-600">출근하기</strong> 버튼을 눌러 첫 기록을 시작해보세요.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        const displayRows = [...computedRows].reverse();
+        tbody.innerHTML = displayRows.map(row => {
+          const isToday = row.dateKey === todayKey;
+          const hasOpen = row.sessions.some(s => s.out === null);
+          const inTimes = row.sessions.map(s => formatTimeHHMM(s.in)).join('<br>');
+          const outTimes = row.sessions.map(s =>
+            s.out !== null
+              ? formatTimeHHMM(s.out)
+              : '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">근무 중</span>'
+          ).join('<br>');
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition ${isToday ? 'bg-emerald-50/30' : ''}">
+              <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap font-semibold text-slate-800">
+                <div class="flex items-center gap-2">
+                  <span>${formatDateDisplay(row.dateKey)}</span>
+                  ${isToday ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-900 text-white">오늘</span>' : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-slate-700 tabular-nums leading-relaxed">${inTimes}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-slate-700 tabular-nums leading-relaxed">${outTimes}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right tabular-nums">
+                <div class="font-bold ${hasOpen ? 'text-emerald-600' : 'text-slate-900'}">${formatDurationKR(row.dayMs)}</div>
+                <div class="text-[11px] text-slate-400">${formatHoursDecimal(row.dayMs)}</div>
+              </td>
+              <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right tabular-nums">
+                <div class="font-bold text-indigo-600">${formatDurationKR(row.cumulativeMs)}</div>
+                <div class="text-[11px] text-slate-400">${formatHoursDecimal(row.cumulativeMs)}</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-center">
+                <div class="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-date="${row.dateKey}"
+                    title="수정"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition"
+                  >
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-date="${row.dateKey}"
+                    title="삭제"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                  >
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function renderAll() {
+        renderClockAndPunch();
+        renderTableAndSummaries();
+      }
+
+      // Event Listeners
+      document.getElementById('punch-btn').addEventListener('click', handlePunch);
+
+      const wageInput = document.getElementById('wage-input');
+      wageInput.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.wage = Number.isFinite(val) && val >= 0 ? val : 0;
+        saveState();
+        renderTableAndSummaries();
+      });
+
+      document.getElementById('month-filter').addEventListener('change', (e) => {
+        selectedMonth = e.target.value;
+        renderTableAndSummaries();
+      });
+
+      document.getElementById('add-manual-btn').addEventListener('click', () => openEditModal(null));
+      document.getElementById('modal-close-btn').addEventListener('click', closeEditModal);
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeEditModal);
+      document.getElementById('record-form').addEventListener('submit', handleFormSubmit);
+
+      document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+      document.getElementById('sample-btn').addEventListener('click', loadSampleData);
+      document.getElementById('clear-all-btn').addEventListener('click', () => {
+        if (Object.keys(state.logs).length === 0) {
+          showToast('삭제할 기록이 없습니다.');
+          return;
+        }
+        openConfirm(
+          '전체 초기화',
+          '저장된 모든 출퇴근 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.',
+          () => {
+            state.logs = {};
+            saveState();
+            showToast('모든 기록이 초기화되었습니다.');
+            renderAll();
+          }
+        );
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') {
+          confirmCallback();
+        }
+        closeConfirm();
+      });
+
+      // Event delegation for table row actions
+      document.getElementById('records-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const dateKey = btn.getAttribute('data-date');
+        if (action === 'edit') {
+          openEditModal(dateKey);
+        } else if (action === 'delete') {
+          deleteDay(dateKey);
+        }
+      });
+
+      // Init
+      loadState();
+      wageInput.value = state.wage;
+      renderAll();
+
+      if (clockInterval) clearInterval(clockInterval);
+      clockInterval = setInterval(() => {
+        renderClockAndPunch();
+        // Also refresh active row's live duration once per second if currently clocked in
+        if (getActiveSession()) {
+          renderTableAndSummaries();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
